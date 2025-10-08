@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ride Ashoknagar - Car on Rent</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #0b0b0b;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #FFD600, #FFF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-bg {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)),
+                  url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="fixed w-full z-50 bg-black/80 backdrop-blur-lg border-b border-gray-800">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <div class="flex items-center space-x-2">
+        <img src="Group 5.svg" alt="Ride Ashoknagar Logo" class="h-10" />
+      </div>
+      <nav class="hidden md:flex space-x-8 text-gray-300 text-sm font-medium">
+        <a href="#home" class="hover:text-yellow-400">Home</a>
+        <a href="#cars" class="hover:text-yellow-400">Cars</a>
+        <a href="#booking" class="hover:text-yellow-400">Book</a>
+        <a href="#about" class="hover:text-yellow-400">About</a>
+        <a href="#contact" class="hover:text-yellow-400">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-bg h-screen flex flex-col justify-center items-center text-center px-6 relative">
+    <div data-aos="fade-up">
+      <h1 class="text-5xl md:text-7xl font-bold mb-4 gradient-text">Ride Ashoknagar</h1>
+      <p class="text-gray-300 text-lg mb-8 max-w-2xl">Reliable, affordable & premium car rental service in Ashoknagar. Wherever you go, go with comfort.</p>
+      <a href="#booking" class="bg-yellow-400 text-black px-8 py-3 rounded-full font-semibold hover:bg-yellow-500 transition">Book Your Ride</a>
+    </div>
+
+    <div class="absolute bottom-10 animate-bounce text-gray-400 text-xl">▼</div>
+  </section>
+
+  <!-- Car Showcase -->
+  <section id="cars" class="py-20 bg-gray-900 px-6 md:px-16 text-center">
+    <h2 class="text-3xl font-semibold text-yellow-400 mb-10" data-aos="fade-down">Choose Your Car</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <!-- Car Card -->
+      <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-yellow-400 transition" data-aos="fade-up">
+        <img src="https://cdn.pixabay.com/photo/2017/03/27/14/56/car-2179220_960_720.jpg" alt="Sedan" class="w-full h-48 object-cover" />
+        <div class="p-6 text-left">
+          <h3 class="text-xl font-semibold mb-2">Sedan</h3>
+          <p class="text-gray-400 text-sm mb-4">Comfortable and efficient — ideal for city rides.</p>
+          <p class="text-yellow-400 font-bold mb-4">₹12/km</p>
+          <button class="bg-yellow-400 text-black px-5 py-2 rounded-full hover:bg-yellow-500">Book Now</button>
+        </div>
+      </div>
+
+      <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-yellow-400 transition" data-aos="fade-up" data-aos-delay="100">
+        <img src="https://cdn.pixabay.com/photo/2016/11/29/05/08/auto-1868726_960_720.jpg" alt="SUV" class="w-full h-48 object-cover" />
+        <div class="p-6 text-left">
+          <h3 class="text-xl font-semibold mb-2">SUV</h3>
+          <p class="text-gray-400 text-sm mb-4">Spacious & powerful — perfect for long trips.</p>
+          <p class="text-yellow-400 font-bold mb-4">₹15/km</p>
+          <button class="bg-yellow-400 text-black px-5 py-2 rounded-full hover:bg-yellow-500">Book Now</button>
+        </div>
+      </div>
+
+      <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-yellow-400 transition" data-aos="fade-up" data-aos-delay="200">
+        <img src="https://cdn.pixabay.com/photo/2013/07/12/15/55/luxury-car-150356_960_720.png" alt="Luxury Car" class="w-full h-48 object-cover" />
+        <div class="p-6 text-left">
+          <h3 class="text-xl font-semibold mb-2">Luxury</h3>
+          <p class="text-gray-400 text-sm mb-4">Experience comfort and style — travel in luxury.</p>
+          <p class="text-yellow-400 font-bold mb-4">₹25/km</p>
+          <button class="bg-yellow-400 text-black px-5 py-2 rounded-full hover:bg-yellow-500">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- Booking Section -->
+<section id="booking" class="py-20 px-6 md:px-20 bg-black text-center">
+  <h2 class="text-4xl font-bold text-yellow-400 mb-10">Book Your Ride</h2>
+
+  <form id="bookingForm" class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+    
+    <!-- Pickup City -->
+    <div>
+      <label for="pickup" class="block text-gray-400 mb-2 text-left">Pickup City</label>
+      <select id="pickup" required
+        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-yellow-400 outline-none">
+        <option value="">Select Pickup City</option>
+        <option>Ashoknagar</option>
+        <option>Guna</option>
+        <option>Chanderi</option>
+        <option>Vidisha</option>
+      </select>
+    </div>
+
+    <!-- Drop City -->
+    <div>
+      <label for="drop" class="block text-gray-400 mb-2 text-left">Drop City</label>
+      <select id="drop" required
+        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-yellow-400 outline-none">
+        <option value="">Select Drop City</option>
+        <option>Ashoknagar</option>
+        <option>Guna</option>
+        <option>Chanderi</option>
+        <option>Vidisha</option>
+      </select>
+    </div>
+
+    <!-- Travel Date -->
+    <div>
+      <label for="date" class="block text-gray-400 mb-2 text-left">Travel Date</label>
+      <input type="date" id="date" required
+        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-yellow-400 outline-none">
+    </div>
+
+    <!-- Car Type -->
+    <div>
+      <label for="carType" class="block text-gray-400 mb-2 text-left">Car Type</label>
+      <select id="carType" required
+        class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-yellow-400 outline-none">
+        <option value="">Select Car Type</option>
+        <option>Sedan</option>
+        <option>SUV</option>
+        <option>Luxury</option>
+      </select>
+    </div>
+
+    <!-- Confirm Button -->
+    <div class="md:col-span-2 flex justify-center mt-4">
+      <button type="submit"
+        class="bg-yellow-400 text-black px-10 py-3 rounded-full font-semibold hover:bg-yellow-500 transition duration-300">
+        Confirm Booking
+      </button>
+    </div>
+  </form>
+</section>
+
+
+ <!-- About Us Section -->
+<section class="bg-black text-white py-20 px-6">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <!-- Left: Text Content -->
+    <div>
+      <h2 class="text-4xl font-bold mb-4">
+        About <span class="text-yellow-400">Ride Ashoknagar</span>
+      </h2>
+      <p class="text-gray-400 mb-6 leading-relaxed">
+        Welcome to <span class="text-yellow-400 font-semibold">Ride Ashoknagar</span> — your trusted car rental
+        service in Ashoknagar, Madhya Pradesh. We make travel simple, safe, and affordable for everyone.
+      </p>
+
+      <p class="text-gray-400 mb-6 leading-relaxed">
+        Whether you're planning a local trip, an outstation journey, or a daily commute, our reliable cars and
+        professional drivers ensure a comfortable experience. We offer clean, well-maintained vehicles at fair
+        prices — starting at just <span class="text-yellow-400 font-semibold">₹12/km</span>.
+      </p>
+
+      <ul class="space-y-3 text-gray-300">
+        <li class="flex items-center gap-3">
+          <span class="text-yellow-400 text-xl">🚘</span> Wide range of cars for rent
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="text-yellow-400 text-xl">🕒</span> 24×7 booking & support
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="text-yellow-400 text-xl">💸</span> Transparent pricing — no hidden charges
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="text-yellow-400 text-xl">👨‍✈️</span> Experienced & polite drivers
+        </li>
+      </ul>
+
+      <div class="mt-8">
+        <a href="#booking"
+          class="inline-block bg-yellow-400 text-black font-semibold px-6 py-3 rounded-lg hover:bg-yellow-300 transition duration-300">
+          Book Your Ride
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Image -->
+    <div class="relative">
+      <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80"
+        alt="Car Rental" class="rounded-2xl shadow-lg border border-gray-800" />
+      <div
+        class="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/70 to-transparent pointer-events-none">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Contact -->
+<!-- Get in Touch Section -->
+<section class="bg-black text-white py-20 px-6">
+  <div class="max-w-6xl mx-auto text-center">
+    <h2 class="text-4xl font-bold mb-4">
+      Get in <span class="text-yellow-400">Touch</span>
+    </h2>
+    <p class="text-gray-400 mb-10 max-w-xl mx-auto">
+      Have questions or want to book your ride? Fill out the form below and our team will contact you shortly.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      <!-- Contact Form -->
+      <form class="bg-gray-900 p-8 rounded-2xl shadow-lg space-y-6">
+        <div>
+          <label class="block text-gray-400 mb-2">Full Name</label>
+          <input type="text" placeholder="Enter your name"
+            class="w-full p-3 bg-black border border-gray-700 rounded-lg text-white focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-gray-400 mb-2">Email Address</label>
+          <input type="email" placeholder="Enter your email"
+            class="w-full p-3 bg-black border border-gray-700 rounded-lg text-white focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-gray-400 mb-2">Message</label>
+          <textarea rows="4" placeholder="Type your message..."
+            class="w-full p-3 bg-black border border-gray-700 rounded-lg text-white focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 outline-none"></textarea>
+        </div>
+
+        <button
+          class="w-full bg-yellow-400 text-black font-semibold py-3 rounded-lg hover:bg-yellow-300 transition duration-300">
+          Send Message
+        </button>
+      </form>
+
+      <!-- Contact Info -->
+      <div class="flex flex-col justify-center bg-gray-900 p-8 rounded-2xl shadow-lg text-left">
+        <h3 class="text-2xl font-semibold mb-4 text-yellow-400">Contact Information</h3>
+        <p class="text-gray-400 mb-6">
+          We’re here to make your journey smooth and reliable. Reach us through the details below.
+        </p>
+
+        <div class="space-y-4">
+          <p><span class="text-yellow-400 font-semibold">📍 Address:</span> Ashoknagar, Madhya Pradesh, India</p>
+          <p><span class="text-yellow-400 font-semibold">📞 Phone:</span> +91 98765 43210</p>
+          <p><span class="text-yellow-400 font-semibold">✉️ Email:</span> info@rideashoknagar.com</p>
+        </div>
+
+        <div class="flex space-x-4 mt-6">
+          <a href="#" class="text-yellow-400 hover:text-yellow-300 text-2xl"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-yellow-400 hover:text-yellow-300 text-2xl"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-yellow-400 hover:text-yellow-300 text-2xl"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-800 text-center py-6 text-gray-500 text-sm">
+    © 2025 Ride Ashoknagar | Designed with ❤️ in Ashoknagar
+  </footer>
+
+  <!-- JS -->
+  <script>
+    AOS.init();
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const pickup = document.getElementById('pickup').value;
+      const drop = document.getElementById('drop').value;
+      const date = document.getElementById('date').value;
+      const carType = document.getElementById('carType').value;
+
+      if (pickup && drop && date && carType) {
+        alert(`🚗 Booking Confirmed!\nFrom: ${pickup}\nTo: ${drop}\nDate: ${date}\nCar: ${carType}`);
+      }
+    });
+  </script>
+</body>
+</html>
